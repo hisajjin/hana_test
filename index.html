@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 신용점수 진단 - 당신의 신용점수 하락 원인을 찾아드립니다</title>
+    <meta name="description" content="단 3분 설문으로 AI가 당신의 신용점수 하락 원인을 분석하고 맞춤형 개선 방안을 제시합니다.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1f2937;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            word-break: keep-all;
+            word-wrap: break-word;
+            hyphens: auto;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section */
+        .problem {
+            background-color: #f8fafc;
+            padding: 80px 0;
+        }
+
+        .problem-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .problem h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 2rem;
+            color: #1e293b;
+            text-align: center;
+            word-break: keep-all;
+            word-wrap: break-word;
+            hyphens: auto;
+            line-height: 1.3;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .story-quote {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .story-text {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .features h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e293b;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .testimonials h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-quote {
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            opacity: 0.9;
+        }
+
+        .success-rate {
+            text-align: center;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+
+        .success-rate .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: #1e293b;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .email-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: white;
+            color: #1f2937;
+        }
+
+        .email-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem 0;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+                line-height: 1.4;
+                padding: 0 10px;
+            }
+
+            .problem, .features, .testimonials, .cta {
+                padding: 60px 0;
+            }
+
+            .form-group {
+                flex-direction: column;
+            }
+
+            .submit-btn {
+                width: 100%;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: clamp(1.3rem, 7vw, 2rem);
+                line-height: 1.5;
+                padding: 0 15px;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Loading state for form */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        .loading .submit-btn::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section (A - Attention) -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <h1>왜 내 신용점수가 떨어졌는지 아무도 알려주지 않았다면?</h1>
+                <p>단 3분 설문으로, 당신의 신용점수 하락 원인을 AI가 정리해드립니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section (I - Interest) -->
+    <section class="problem">
+        <div class="container">
+            <div class="problem-content fade-in-up">
+                <h2>📉 신용점수 하락, 왜 그런지 모르는 당신을 위한 솔루션</h2>
+                
+                <div class="story-card">
+                    <div class="story-quote">"금리가 올랐다는 알림만 받고, 왜 점수가 떨어졌는지는 아무도 설명 안 해줬어요."</div>
+                    <div class="story-text">
+                        봉미선(33세, 자영업)은 대출 조건이 갑자기 나빠졌다는 통보를 받고 처음으로 신용점수를 확인했습니다. 
+                        하지만 점수 그래프 외엔 <span class="highlight">원인도 없고, 해결책도 없었습니다.</span>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <span class="stat-number">12%</span>
+                    <p>신용점수가 하락해도 왜 그런지 정확히 아는 사람은 12%에 불과합니다.</p>
+                </div>
+
+                <p style="text-align: center; color: #64748b; font-size: 1.1rem;">
+                    💡 대부분은 <span class="highlight">💸 무심코 놓친 자동이체</span>, <span class="highlight">🏦 계좌 수 증가</span>, 
+                    <span class="highlight">💳 신용카드 한도 관리</span> 등의 사소한 요소를 모르고 지나칩니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (D - Desire) -->
+    <section class="features">
+        <div class="container">
+            <h2 class="fade-in-up">🔎 AI가 당신의 금융 습관을 진단하고, 바꿔드립니다</h2>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in-up">
+                    <span class="feature-icon">✍️</span>
+                    <h3>신용유형 진단 설문</h3>
+                    <p>단 8문항으로 나의 신용 행동 패턴을 분석하고 개인화된 진단 결과를 제공합니다.</p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <span class="feature-icon">📄</span>
+                    <h3>맞춤형 AI 리포트 제공</h3>
+                    <p>생성형 AI가 내 점수 하락 요인과 개선 포인트를 명확하게 요약해드립니다.</p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <span class="feature-icon">🏁</span>
+                    <h3>실천형 챌린지 추천</h3>
+                    <p>자동이체 등록, 소액결제 사용 조절 등 행동 미션과 리마인더를 제공합니다.</p>
+                </div>
+                
+                <div class="feature-card fade-in-up">
+                    <span class="feature-icon">💰</span>
+                    <h3>금리 절감 시뮬레이터</h3>
+                    <p>점수 개선 시 예상 금리 절감액을 계산하여 실질적인 혜택을 보여드립니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section (D - Desire) -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="fade-in-up">사용자들의 생생한 후기</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card fade-in-up">
+                    <div class="testimonial-quote">
+                        "점수가 왜 떨어졌는지 몰라서 불안했는데, 리포트 보고 '이것 때문이었구나' 싶었어요."
+                    </div>
+                    <div class="testimonial-author">- 김민수, 28세</div>
+                </div>
+                
+                <div class="testimonial-card fade-in-up">
+                    <div class="testimonial-quote">
+                        "AI가 요약해준 리포트를 보고, 자동이체 하나로 10점 올랐습니다. 이제 월 0.5% 낮은 금리로 대환도 고려 중이에요."
+                    </div>
+                    <div class="testimonial-author">- 이지영, 35세</div>
+                </div>
+            </div>
+            
+            <div class="success-rate fade-in-up">
+                <p>✔︎ 전체 사용자 중 <span class="highlight">72%</span>가<br>
+                → '내가 점수를 올릴 수 있다는 가능성'을 확인했다고 응답했습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section (A - Action) -->
+    <section class="cta">
+        <div class="container">
+            <div class="fade-in-up">
+                <h2>지금 당신의 신용유형을 확인하고<br>점수 하락의 원인을 찾아보세요.</h2>
+                <p>➤ 유형 진단하고 AI 리포트 받아보기</p>
+                
+                <form class="email-form" action="https://formspree.io/f/xgvzzbyb" method="POST" id="emailForm">
+                    <div class="form-group">
+                        <input type="email" name="email" class="email-input" placeholder="이메일 주소를 입력해주세요" required>
+                        <button type="submit" class="submit-btn">무료 진단 시작하기</button>
+                    </div>
+                    <div class="form-note">
+                        *간단한 설문 참여 후 AI가 자동 생성한 요약 리포트가 메일로 발송됩니다.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AI 신용점수 진단. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handling
+        document.getElementById('emailForm').addEventListener('submit', function(e) {
+            const form = this;
+            const submitBtn = form.querySelector('.submit-btn');
+            
+            // Add loading state
+            form.classList.add('loading');
+            submitBtn.textContent = '전송 중...';
+            
+            // Formspree will handle the submission
+            // The form will be redirected to Formspree's success page
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in-up elements
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html> 
